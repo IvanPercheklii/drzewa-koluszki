@@ -26,35 +26,6 @@
   src: url("../assets/fonts/montserrat-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-weight: 700 800;
-  font-display: swap;
-  src: url("../assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-weight: 700 800;
-  font-display: swap;
-  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-weight: 700 800;
-  font-display: swap;
-  src: url("../assets/fonts/unbounded-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-weight: 700 800;
-  font-display: swap;
-  src: url("../assets/fonts/unbounded-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
   --forest-950: #06231d;
   --forest-900: #0a3027;
@@ -192,7 +163,7 @@ button { cursor: pointer; }
     inset: auto 0 0;
     display: flex;
     height: var(--bar-height);
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 150px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     background: var(--forest-950);
     border-top: 1px solid var(--forest-800);
   }
@@ -201,41 +172,6 @@ button { cursor: pointer; }
 @media (max-width: 500px) {
   .call-bar .btn-call__text { flex-direction: column; }
   .call-bar .btn-call__phone { font-size: 1rem; }
-}
-
-@media (max-width: 370px) {
-  .call-bar { padding-left: 146px; }
-  .call-bar .btn-call { padding: 0.25rem; }
-  .call-bar .btn-call svg { display: none; }
-}
-
-/* Служебный переключатель версий, рисует site.js */
-.switcher {
-  position: fixed;
-  z-index: 100;
-  right: 16px;
-  bottom: 16px;
-  display: flex;
-  padding: 4px;
-  border: 1px solid #4f7268;
-  border-radius: 12px;
-  background: #041713;
-  font: 600 1rem/1 var(--font-text);
-}
-.switcher a {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 44px;
-  border-radius: 8px;
-  color: var(--snow);
-  text-decoration: none;
-}
-.switcher a:hover { background: var(--forest-800); }
-.switcher a[aria-current] { background: var(--snow); color: var(--forest-950); }
-.switcher a:focus-visible { outline-offset: 1px; }
-@media (max-width: 820px) {
-  .switcher { right: auto; left: 12px; bottom: calc(13px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

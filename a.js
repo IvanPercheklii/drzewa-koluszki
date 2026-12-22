@@ -30,7 +30,6 @@
   Reveal.mount($('#tree'), {
     before: { lg: 'assets/tree-before-cut.webp', sm: 'assets/tree-before-cut-sm.webp' },
     after: { lg: 'assets/tree-after-cut.webp', sm: 'assets/tree-after-cut-sm.webp' },
-    mode: 'spot',
     fit: 'contain',
     radius: portrait ? 0.24 : 0.19,
     area: $('.hero'),
@@ -76,16 +75,24 @@
 
   /* ---------- годовые кольца ---------- */
 
-  var rings = [];
-  (function drawRings(svg) {
+  // [радиус кольца, [название, угол по часовой стрелке от верха]]
+  // ближние кольца: гмина Koluszki; внешнее: соседние гмины, примерно по сторонам света
+  var PLACES = [
+    [200, [['Gałków Duży', -32], ['Żakowice', 46], ['Gałków Mały', 180]]],
+    [285, [['Różyca', -54], ['Lisowice', -6], ['Słotwiny', 50], ['Borowa', 158], ['Kaletnik', 214]]],
+    [370, [['Andrespol', -66], ['Brzeziny', -29], ['Rogów', 4], ['Jeżów', 48], ['Budziszewice', 151], ['Ujazd', 187], ['Rokiciny', 222]]]
+  ];
+  // Срез растёт от сердцевины, когда середина бревна видна на экране
+  var growRings = (function drawRings(svg) {
     var random = seeded(77);
-    var RING_COUNT = 24, OUTER = 440;
+    var RING_COUNT = 24, OUTER = 440, SPROUT = 0.34, GROW_MS = 2800;
+    var parts = []; // {node, r}: появляется, когда срез дорос до радиуса r
 
     // общий изгиб ствола растёт к коре, у каждого кольца есть и своё дрожание
-    function ringPath(radius, rough, phase) {
+    function ringPath(radius, rough, phase, from) {
       var share = radius / OUTER, points = [], steps = 240;
       for (var i = 0; i < steps; i++) {
-        var a = i / steps * Math.PI * 2;
+        var a = i / steps * Math.PI * 2 + (from || 0);
         var bend = 0.05 * Math.sin(a + 0.6) + 0.035 * Math.sin(2 * a + 2.1) + 0.022 * Math.sin(3 * a + 4) + 0.013 * Math.sin(5 * a + 1.2);
         var own = rough * (Math.sin(a * 9 + phase) * 0.5 + Math.sin(a * 17 + phase * 2.3) * 0.3 + Math.sin(a * 31 + phase * 3.7) * 0.2);
         var r = radius * (1 + bend * share) + own;
@@ -94,8 +101,9 @@
       return 'M' + points.join('L') + 'Z';
     }
 
-    shape('path', { d: ringPath(OUTER + 34, 11, 2), class: 'bark' }, svg);
-    shape('path', { d: ringPath(OUTER + 6, 4, 5), class: 'wood' }, svg);
+    var slice = shape('g', {}, svg);
+    shape('path', { d: ringPath(OUTER + 34, 11, 2), class: 'bark' }, slice);
+    shape('path', { d: ringPath(OUTER + 6, 4, 5), class: 'wood' }, slice);
 
     var widths = [], sum = 0;
     for (var i = 0; i < RING_COUNT; i++) {
@@ -107,33 +115,70 @@
     var radius = 128, step = (OUTER - 128) / sum;
     for (i = 0; i < RING_COUNT; i++) {
       radius += widths[i] * step;
-      rings.push(shape('path', {
-        d: ringPath(radius, 1 + radius / 150, random() * 6),
+      parts.push({ r: radius + 25, node: shape('path', {
+        class: 'ring',
+        d: ringPath(radius, 1 + radius / 150, random() * 6, i * 2.4), // у каждого кольца своё начало
         pathLength: 1,
         'stroke-dasharray': 1,
         'stroke-width': (1.4 + random() * 2.6).toFixed(1),
         'stroke-opacity': (0.5 + random() * 0.45).toFixed(2)
-      }, svg));
+      }, svg) });
     }
 
     // трещины усыхания: узкие клинья от коры к сердцевине
     [[0.62, 235, 9], [2.75, 330, 5], [5.1, 300, 6]].forEach(function (c) {
       var a = c[0], from = OUTER + 12, mid = (from + c[1]) / 2;
       var at = function (r, off) { return (Math.cos(a) * r - Math.sin(a) * off).toFixed(1) + ' ' + (Math.sin(a) * r + Math.cos(a) * off).toFixed(1); };
-      shape('path', { class: 'crack', d: 'M' + at(from, -c[2]) + 'L' + at(mid, -c[2] * 0.7 + 5) + 'L' + at(c[1], 0) + 'L' + at(mid + 14, c[2] * 0.5 + 5) + 'L' + at(from, c[2]) + 'Z' }, svg);
+      parts.push({ r: OUTER, node: shape('path', { class: 'crack', d: 'M' + at(from, -c[2]) + 'L' + at(mid, -c[2] * 0.7 + 5) + 'L' + at(c[1], 0) + 'L' + at(mid + 14, c[2] * 0.5 + 5) + 'L' + at(from, c[2]) + 'Z' }, svg) });
     });
 
     var center = shape('text', { x: -20, y: 28 }, svg);
     center.textContent = 'Koluszki';
-    [[268, 'ring-text-1'], [388, 'ring-text-2']].forEach(function (item, i) {
-      var r = item[0];
-      shape('path', { id: item[1], d: 'M' + (-r) + ' 0A' + r + ' ' + r + ' 0 0 1 ' + r + ' 0', stroke: 'none', style: 'stroke:none' }, svg);
-      // первым проходом надпись расчищает место среди колец
-      ['ring-label ring-label--gap', 'ring-label'].forEach(function (name) {
-        var label = shape('text', { class: name }, svg);
-        shape('textPath', { href: '#' + item[1], startOffset: i ? '40%' : '56%' }, label).textContent = '[lista miejscowości]';
+    PLACES.forEach(function (ring) {
+      // нижняя дуга идёт в обратную сторону, чтобы названия не стояли вверх ногами
+      [0, 1].forEach(function (below) {
+        var r = ring[0] + below * 20;
+        shape('path', { id: 'ring-' + ring[0] + '-' + below, d: 'M' + (-r) + ' 0A' + r + ' ' + r + ' 0 0 ' + (1 - below) + ' ' + r + ' 0', style: 'stroke:none' }, svg);
+      });
+      ring[1].forEach(function (place, order) {
+        var below = place[1] > 90 ? 1 : 0;
+        var offset = (below ? 270 - place[1] : place[1] + 90) / 1.8;
+        // первым проходом надпись расчищает место среди колец
+        ['ring-label ring-label--gap', 'ring-label'].forEach(function (name) {
+          var label = shape('text', { class: name }, svg);
+          if (!reduced.matches) label.style.transitionDelay = order * 140 + 'ms';
+          parts.push({ r: ring[0] + 45, node: label });
+          shape('textPath', { href: '#ring-' + ring[0] + '-' + below, startOffset: offset.toFixed(1) + '%' }, label).textContent = place[0];
+        });
       });
     });
+    svg.setAttribute('aria-label', 'Przekrój pnia: w środku Koluszki, na słojach okoliczne miejscowości: ' + PLACES.map(function (ring) {
+      return ring[1].map(function (place) { return place[0]; }).join(', ');
+    }).join(', '));
+
+    function setSize(size) {
+      // центр роста: сердцевина, она смещена от середины среза
+      slice.setAttribute('transform', 'translate(-26 14) scale(' + size.toFixed(4) + ') translate(26 -14)');
+      parts = parts.filter(function (part) {
+        if (size < 1 && size * OUTER < part.r) return true;
+        part.node.classList.add('is-grown');
+        return false;
+      });
+    }
+    setSize(SPROUT);
+
+    var started = false;
+    return function () {
+      if (started) return;
+      started = true;
+      if (reduced.matches) { setSize(1); return; }
+      var start = performance.now();
+      requestAnimationFrame(function grow(now) {
+        var t = clamp01((now - start) / GROW_MS);
+        setSize(SPROUT + (1 - SPROUT) * (1 - Math.cos(Math.PI * t)) / 2);
+        if (t < 1) requestAnimationFrame(grow);
+      });
+    };
   })($('#rings'));
 
   /* ---------- ветка ---------- */
@@ -197,11 +242,9 @@
 
   function paint() {
     paintTop();
-    var p = progress($('#rings'));
-    rings.forEach(function (ring, i) {
-      ring.setAttribute('stroke-dashoffset', (1 - clamp01(p * 1.7 - i / rings.length * 0.7)).toFixed(3));
-    });
-    p = progress($('#branch')) * 1.15;
+    var trunk = $('#rings').getBoundingClientRect();
+    if (trunk.top + trunk.height / 2 < window.innerHeight * 0.85) growRings();
+    var p = progress($('#branch')) * 1.15;
     branch.forEach(function (part) {
       if (part.leaf) part.node.setAttribute('transform', part.leaf + (clamp01((p - part.at) / 0.08) * part.size).toFixed(3) + ')');
       else part.node.style.visibility = p >= part.at ? 'visible' : 'hidden';
@@ -240,7 +283,7 @@
   /* ---------- номер во всю ширину: на телефоне в две строки ---------- */
 
   var digits = SITE.phone.split(' ');
-  var half = Math.ceil(digits.length / 2);
+  var half = Math.floor(digits.length / 2);
   $('#giant').innerHTML = '<span class="giant__number"><span></span> <span></span></span>';
   [digits.slice(0, half), digits.slice(half)].forEach(function (part, i) {
     $('.giant__number').children[i].textContent = part.join('\u00a0');
