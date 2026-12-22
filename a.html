@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Przycinanie i wycinka drzew, Koluszki i okolice</title>
+<meta name="description" content="Przycinamy i ścinamy drzewa, usuwamy pnie, porządkujemy działki. Koluszki i okolice.">
+<meta name="theme-color" content="#06231d">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="a.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="top__name" href="#start"><span data-name>[Nazwa firmy]</span></a>
+  <nav class="top__nav" aria-label="Menu">
+    <a href="#uslugi">Usługi</a>
+    <a href="#realizacje">Realizacje</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="top__phone" data-call href="#kontakt"><span class="sr-only">Zadzwoń: </span><span data-phone></span></a>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="hero__forest" aria-hidden="true"></div>
+  <h1 class="word">
+    <span class="sr-only">Drzewo: przycinanie, wycinka i usuwanie pni. Koluszki i okolice.</span>
+    <span class="word__letters" aria-hidden="true"><i class="is-back">D</i><i>R</i><i>Z</i><i>E</i><i>W</i><i class="is-back">O</i></span>
+  </h1>
+  <div class="hero__tree" id="tree">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/tree-before-cut-sm.webp">
+      <img src="assets/tree-before-cut.webp" width="1500" height="1587" alt="Drzewo z suchymi gałęziami">
+    </picture>
+  </div>
+  <div class="hero__front" id="tree-front" aria-hidden="true"></div>
+  <div class="hero__ground" aria-hidden="true"></div>
+  <div class="hero__foot">
+    <p class="hero__lead">Przycinamy, ścinamy, usuwamy pnie. <span>Koluszki i&nbsp;okolice.</span></p>
+    <div class="hero__switch">
+      <button class="before-after" id="toggle" type="button" aria-label="Przed / Po: pokaż drzewo po pielęgnacji"><span>Przed</span><span>Po</span></button>
+    </div>
+    <a class="btn-call hero__call" data-call href="#kontakt">Zadzwoń</a>
+  </div>
+</section>
+
+<section class="services" id="uslugi">
+  <h2 class="sr-only">Usługi</h2>
+  <article class="panel is-open">
+    <img src="assets/crown.webp" width="1000" height="1100" alt="" loading="lazy">
+    <h3><button type="button" aria-expanded="true" aria-controls="panel-1">Przycinanie i pielęgnacja</button></h3>
+    <p id="panel-1">Usuwamy suche gałęzie i&nbsp;porządkujemy koronę.</p>
+  </article>
+  <article class="panel">
+    <img src="assets/trunk.webp" width="1000" height="1100" alt="" loading="lazy">
+    <h3><button type="button" aria-expanded="false" aria-controls="panel-2">Wycinka drzew</button></h3>
+    <p id="panel-2">Ścinamy drzewa, które trzeba usunąć z&nbsp;działki.</p>
+  </article>
+  <article class="panel">
+    <img src="assets/ground.webp" width="1000" height="1100" alt="" loading="lazy">
+    <h3><button type="button" aria-expanded="false" aria-controls="panel-3">Usuwanie pni i&nbsp;porządkowanie działki</button></h3>
+    <p id="panel-3">Usuwamy pień i&nbsp;sprzątamy teren.</p>
+  </article>
+</section>
+
+<section class="area">
+  <div class="area__text">
+    <h2>Koluszki i&nbsp;okolice</h2>
+    <p>Nie wiesz, czy dojedziemy? Zapytaj przez telefon.</p>
+    <a class="btn-call" data-call href="#kontakt">Zadzwoń</a>
+  </div>
+  <svg class="rings" id="rings" viewBox="-500 -500 1000 1000" role="img" aria-label="Przekrój pnia: w środku Koluszki, na zewnętrznych słojach lista miejscowości do uzupełnienia"></svg>
+</section>
+
+<section class="works" id="realizacje">
+  <div class="works__head">
+    <h2>Realizacje</h2>
+    <div class="works__nav">
+      <button type="button" data-scroll="-1" aria-label="Poprzednie realizacje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <button type="button" data-scroll="1" aria-label="Następne realizacje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <ul class="ribbon" id="ribbon" tabindex="0" aria-label="Realizacje, lista przewijana w bok">
+    <li class="pair pair--wide">
+      <figure><div class="stub-photo"></div><figcaption>Przed</figcaption></figure>
+      <figure><div class="stub-photo"></div><figcaption>Po</figcaption></figure>
+    </li>
+    <li class="pair pair--tall">
+      <figure><div class="stub-photo"></div><figcaption>Przed</figcaption></figure>
+      <figure><div class="stub-photo"></div><figcaption>Po</figcaption></figure>
+    </li>
+    <li class="pair pair--stack">
+      <figure><div class="stub-photo"></div><figcaption>Przed</figcaption></figure>
+      <figure><div class="stub-photo"></div><figcaption>Po</figcaption></figure>
+    </li>
+  </ul>
+</section>
+
+<section class="steps" id="steps">
+  <h2>Od telefonu do porządku</h2>
+  <div class="steps__stage">
+    <svg class="branch" id="branch" aria-hidden="true"></svg>
+    <ol>
+      <li>Dzwonisz</li>
+      <li>Oglądamy drzewo</li>
+      <li>Bierzemy się do&nbsp;pracy</li>
+    </ol>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="facts__crown" aria-hidden="true"></div>
+  <div class="prices">
+    <h2>Ile to kosztuje?</h2>
+    <dl>
+      <div><dt>Przycinanie i&nbsp;pielęgnacja</dt><dd class="stub">[cena]</dd></div>
+      <div><dt>Wycinka drzewa</dt><dd class="stub">[cena]</dd></div>
+      <div><dt>Usunięcie pnia</dt><dd class="stub">[cena]</dd></div>
+    </dl>
+  </div>
+  <blockquote>
+    <p class="stub">[opinia klienta]</p>
+    <footer class="stub">[imię, miejscowość]</footer>
+  </blockquote>
+  <p class="numbers"><span>Lata pracy: <b class="stub">[liczba]</b></span> <span>Drzewa pod naszą opieką: <b class="stub">[liczba]</b></span></p>
+</section>
+
+<section class="contact" id="kontakt">
+  <h2>Zadzwoń w&nbsp;sprawie drzewa</h2>
+  <a class="giant" id="giant" data-call data-fit href="#kontakt"></a>
+  <form class="callback" data-callback>
+    <label for="phone">Oddzwonimy. Zostaw numer:</label>
+    <div class="callback__row">
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Twój numer telefonu" required>
+      <button type="submit">Proszę o&nbsp;telefon</button>
+    </div>
+    <p data-form-message></p>
+  </form>
+  <figure class="contact__tree">
+    <img src="assets/tree-after-cut-sm.webp" srcset="assets/tree-after-cut-sm.webp 820w, assets/tree-after-cut.webp 1500w" sizes="(max-width: 820px) 110vw, 760px" width="820" height="868" alt="" loading="lazy">
+  </figure>
+  <footer><span data-name>[Nazwa firmy]</span> <span>Koluszki i&nbsp;okolice</span></footer>
+</section>
+</main>
+
+<div class="call-bar"><a class="btn-call" data-call href="#kontakt">Zadzwoń</a></div>
+
+<script src="shared/site.js"></script>
+<script src="shared/reveal.js"></script>
+<script src="a.js"></script>
+</body>
+</html>

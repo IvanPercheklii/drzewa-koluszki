@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pielęgnacja i wycinka drzew w Koluszkach</title>
+<meta name="description" content="Przycinamy i ścinamy drzewa, usuwamy pnie, porządkujemy działki. Koluszki i okolice.">
+<meta name="theme-color" content="#0a3027">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="b.css">
+</head>
+<body>
+
+<main>
+<section class="hero" id="start">
+  <header class="top">
+    <a class="top__name" href="#start"><span data-name>[Nazwa firmy]</span></a>
+    <nav class="top__nav" aria-label="Menu">
+      <a href="#uslugi">Usługi</a>
+      <a href="#realizacje">Realizacje</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="top__phone" data-call href="#kontakt"><span class="sr-only">Zadzwoń: </span><span data-phone></span></a>
+  </header>
+  <div class="hero__text">
+    <h1>Pielęgnacja i&nbsp;wycinka drzew w&nbsp;Koluszkach</h1>
+    <p>Przycinamy, ścinamy, usuwamy pnie.</p>
+    <a class="btn-call hero__call" data-call href="#kontakt">Zadzwoń</a>
+  </div>
+  <div class="hero__stage" id="stage">
+    <div class="hero__frame">
+      <div class="hero__layer" id="tree">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/b/day-before-sm.webp">
+          <img src="assets/b/day-before.webp" width="2600" height="1369" alt="Drzewo z suchymi gałęziami">
+        </picture>
+      </div>
+    </div>
+    <div class="hero__layer hero__crown" id="tree-crown" aria-hidden="true"></div>
+  </div>
+  <div class="hero__switch">
+    <button class="before-after" id="toggle" type="button" aria-label="Przed / Po: pokaż drzewo po pielęgnacji"><span>Przed</span><span>Po</span></button>
+  </div>
+</section>
+
+<section class="services" id="uslugi">
+  <h2 class="sr-only">Usługi</h2>
+  <ul id="services">
+    <li class="is-active">
+      <h3><button type="button" aria-pressed="true">Przycinanie drzew</button></h3>
+      <p>Usuwamy suche gałęzie i&nbsp;porządkujemy koronę.</p>
+      <img src="assets/b/svc-prune.webp" width="900" height="1012" alt="Gęsta, zielona korona drzewa" loading="lazy">
+    </li>
+    <li>
+      <h3><button type="button" aria-pressed="false">Wycinka drzew</button></h3>
+      <p>Ścinamy drzewa, które trzeba usunąć z&nbsp;działki.</p>
+      <img src="assets/b/svc-fell.webp" width="900" height="1012" alt="Pień drzewa na trawniku" loading="lazy">
+    </li>
+    <li>
+      <h3><button type="button" aria-pressed="false">Usuwanie pni</button></h3>
+      <p>Usuwamy pień i&nbsp;porządkujemy działkę.</p>
+      <img src="assets/b/svc-stump.webp" width="900" height="1012" alt="Nasada pnia w wysokiej trawie" loading="lazy">
+    </li>
+  </ul>
+</section>
+
+<section class="check" id="check">
+  <h2>Co się dzieje z&nbsp;drzewem?</h2>
+  <div class="check__tree">
+    <img src="assets/tree-before-cut.webp" srcset="assets/tree-before-cut-sm.webp 820w, assets/tree-before-cut.webp 1500w" sizes="(max-width: 1000px) 100vw, 930px" width="1500" height="1587" alt="Drzewo z suchymi i złamanymi gałęziami" loading="lazy">
+    <button class="spot" type="button" style="--x:62.5%; --y:10.4%" data-spot="top" aria-pressed="true" aria-controls="answer"><span class="sr-only">Złamany konar</span></button>
+    <button class="spot" type="button" style="--x:47.5%; --y:58%" data-spot="dry" aria-pressed="false" aria-controls="answer"><span class="sr-only">Suche gałęzie</span></button>
+    <button class="spot" type="button" style="--x:48.7%; --y:88.8%" data-spot="root" aria-pressed="false" aria-controls="answer"><span class="sr-only">Pień i&nbsp;trawa</span></button>
+  </div>
+  <svg class="check__line" aria-hidden="true"><path/></svg>
+  <div class="check__answer">
+    <div class="loupe"><img src="assets/b/spot-top.webp" width="720" height="600" alt=""></div>
+    <div class="check__words">
+      <p id="answer" aria-live="polite">Złamany konar może spaść. Odetniemy go.</p>
+      <a class="btn-call" data-call href="#kontakt">Zadzwoń</a>
+    </div>
+  </div>
+</section>
+
+<section class="prices">
+  <table>
+    <caption>Cennik</caption>
+    <tbody>
+      <tr><th scope="row">Przycinanie drzewa</th><td><span class="stub">[cena]</span></td></tr>
+      <tr><th scope="row">Wycinka drzewa</th><td><span class="stub">[cena]</span></td></tr>
+      <tr><th scope="row">Usunięcie pnia</th><td><span class="stub">[cena]</span></td></tr>
+    </tbody>
+  </table>
+  <div class="prices__grass" aria-hidden="true"></div>
+</section>
+
+<section class="works" id="realizacje">
+  <h2>Realizacje</h2>
+  <div class="stub-photo works__a"></div>
+  <div class="stub-photo works__b"></div>
+  <div class="stub-photo works__c"></div>
+  <div class="stub-photo works__d"></div>
+  <div class="stub-photo works__e"></div>
+</section>
+
+<section class="voice">
+  <h2 class="sr-only">Opinia klienta</h2>
+  <span class="voice__mark" aria-hidden="true">„</span>
+  <blockquote>
+    <p class="stub">[opinia klienta]</p>
+    <footer class="stub">[imię, miejscowość]</footer>
+  </blockquote>
+  <p class="voice__facts">Pracujemy od <b class="stub">[liczba]</b> lat. Zadbaliśmy już o&nbsp;<b class="stub">[liczba]</b> drzew.</p>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="contact__text">
+    <h2>Porozmawiajmy o&nbsp;Twoim drzewie</h2>
+    <a class="contact__phone" data-call data-fit href="#kontakt"><span class="sr-only">Zadzwoń: </span><span data-phone></span></a>
+    <form data-callback>
+      <label for="phone">Oddzwonimy. Zostaw numer:</label>
+      <div class="contact__row">
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Twój numer telefonu" required>
+        <button type="submit">Proszę o&nbsp;telefon</button>
+      </div>
+      <p data-form-message></p>
+    </form>
+  </div>
+  <figure class="contact__tree">
+    <img src="assets/tree-after-cut-sm.webp" srcset="assets/tree-after-cut-sm.webp 820w, assets/tree-after-cut.webp 1500w" sizes="(max-width: 820px) 100vw, 860px" width="820" height="868" alt="Drzewo z przyciętą koroną" loading="lazy">
+  </figure>
+  <footer><span data-name>[Nazwa firmy]</span> <span>Koluszki i&nbsp;okolice</span></footer>
+</section>
+</main>
+
+<div class="call-bar"><a class="btn-call" data-call href="#kontakt">Zadzwoń</a></div>
+
+<script src="shared/site.js"></script>
+<script src="shared/reveal.js"></script>
+<script src="b.js"></script>
+</body>
+</html>
